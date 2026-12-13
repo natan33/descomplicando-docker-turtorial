@@ -14,41 +14,41 @@ Um container é uma forma de isolar recursos para uma determinado fim:
 
 
 
-## Comando Docker 
+## Comandos Docker 
 
-depois de testar se o docker instar inataldo na maquina execute, para testar um container simples:
+depois de testar se o docker estar instalado na maquina execute, para testar um container simples:
 
     > docker container run hello-world
 
 
-Para listas os container instalados:
+Para listar os containers instalados:
 
     > docker container ls
-    // Para mostras todos os container
+    // Para mostra todos os container
     > docker container ls -a // -> mostro os que estão e os que não estão em execução
 
 
 ## Criando e gerenciando o primeiro container
 
-Vamos instalar o container do Ubutun:
+Vamos instalar o container do Ubuntu:
 
-    // comando para instalar, e se caso sair do container rode o mesmo comando e entrarar no container
+    // comando para instalar, e se caso sair do container rode o mesmo comando e entrará no container
     > docker container run -it ubuntu
 
-Para saber a versão do ubutun instalada:
+Para saber a versão do Ubuntu instalada:
 
     > cat /etc/issue
 
 * Para sair do container e para a execução:
         
-    > crtl + d
+    > ctrl + d
 
-* Para saur do container e deixar o container em execução:
+* Para sair do container e deixar o container em execução:
 
-    > crtl + p + q
+    > ctrl + p + q
 
 * Para entrar no container sem precisar criar um novo:
-    // SÓ SERVE SE O CONTAINER TIVER UM BASH, SE CASO NÃO TIVER UM BASH VAI BATER NO PROCESSO DO ENGINEX 
+    // SÓ SERVE SE O CONTAINER TIVER UM BASH, SE CASO NÃO TIVER UM BASH VAI BATER NO PROCESSO DO ENGINE 
     > docker container attach "id_container"
 
 * Para criar um container com nome:
@@ -59,9 +59,9 @@ Para saber a versão do ubutun instalada:
 
     > docker container start "nome_container" ou "id_container"
 
-Para poder para o container:
+Para parar o container:
 
-     // para pausar o container use o  "pause" inves de "stop"
+     // para pausar o container use o  "pause" em vez de "stop"
     > docker container stop "nome_container" ou "id_container"
 
 
@@ -74,14 +74,14 @@ Para poder remover um container usamos o `rm`:
    
 
 
-## Vizualizando métricas e a utilização de recursos pelo containers
+## Visualizando métricas e a utilização de recursos pelo containers
 
 Para saber estaticas dos containers que estão em operação:
 
     > docker container stats
     // com o -a no final mostra todos os que estão e que não estão em execução
 
-    // Para que não seje preciso mostra na tela inteira mais só mostre um print
+    // Para que não seja preciso mostra na tela inteira mais só mostre um print
 
     > docker container stats --no-stream
 
@@ -112,7 +112,7 @@ Para ver os logs do constainer:
     ``--until string:`` Exibe logs até um determinado momento
 
 
-## Visualizando e especionando Imagens e containers
+## Visualizando e inspecionando Imagens e containers
 
 Para visualizar as imagens que estão disponiveis na minha maquina:
 
@@ -126,12 +126,12 @@ Para remover uma imagem do docker:
 
 `OBS:para remover uma imagem do docker é preciso que remova o container que está utlizando a imagem`
 
-Para força a remoção de um container que está rodando utilizamos o -f:
+Para forçar a remoção de um container que está rodando utilizamos o -f:
 
         > docker container rm -f "nome_container"
 
 
-Para inspecionar um container e saber as infomrções dele por um `json`:
+Para inspecionar um container e saber as informações dele por um `json`:
 
     // Essa seria a forma antiga:
     > docker inspect "nome_container"
